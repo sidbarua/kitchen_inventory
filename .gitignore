@@ -1,0 +1,11 @@
+node_modules/
+dist/
+*.tsbuildinfo
+data/
+.env
+.env.*
+!.env.example
+
+# Local host state and backups
+kitchen-backup.json
+kitchen-live-state.json
