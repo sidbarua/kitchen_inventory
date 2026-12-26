@@ -9,3 +9,6 @@ data/
 # Local host state and backups
 kitchen-backup.json
 kitchen-live-state.json
+
+# Local-only project handoff; never publish operational notes.
+/handoff.md
