@@ -6,7 +6,6 @@ import {
   Settings,
   Server,
   ShoppingCart,
-  UtensilsCrossed,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { formatLocalDateTime } from '../utils/normalize';
@@ -54,13 +53,13 @@ export function LayoutShell({
       <aside className="hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 md:border-r md:border-[#E5E1D8] md:bg-[#FFFFFF]">
         <div className="flex items-center gap-3 px-5 py-5 border-b border-[#E5E1D8]">
           <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#3D6B52] text-white">
-            <UtensilsCrossed className="h-5 w-5" />
+            <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-7 w-7" />
           </div>
           <div>
             <h1 className="text-sm font-semibold tracking-tight text-[#1F2923]">
               Kitchen Pantry
             </h1>
-            <p className="text-xs text-[#5C665F]">Local-first inventory</p>
+            <p className="text-xs text-[#5C665F]">Shared kitchen inventory</p>
           </div>
         </div>
 
@@ -98,8 +97,10 @@ export function LayoutShell({
             </button>
           )}
           <div className="flex items-center justify-between">
-            <span>Storage</span>
-            <span className="font-medium text-[#1F2923]">IndexedDB</span>
+            <span>Backup status</span>
+            <span className="font-medium text-[#1F2923]">
+              {lastBackupAt ? 'Backed up' : 'Not backed up'}
+            </span>
           </div>
           <div className="flex items-center justify-between gap-2">
             <span>Last backup</span>
@@ -121,7 +122,7 @@ export function LayoutShell({
         <header className="sticky top-0 z-20 flex items-center justify-between px-4 py-3 bg-[#F7F5F0]/95 backdrop-blur border-b border-[#E5E1D8] md:hidden">
           <div className="flex items-center gap-2.5">
             <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#3D6B52] text-white">
-              <UtensilsCrossed className="h-4 w-4" />
+              <img src={`${import.meta.env.BASE_URL}favicon.svg`} alt="" className="h-6 w-6" />
             </div>
             <span className="text-base font-semibold tracking-tight">Kitchen Pantry</span>
           </div>

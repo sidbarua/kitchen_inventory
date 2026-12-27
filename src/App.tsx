@@ -13,6 +13,14 @@ const SupabaseAuthGate = lazy(() => import('./components/SupabaseAuthGate').then
 import { createAppServices, type AppServices } from './services/appServices';
 import { ServicesProvider } from './services/ServicesContext';
 
+type ThemePreference = 'system' | 'light' | 'dark';
+const THEME_STORAGE_KEY = 'kitchen-inventory-theme';
+
+function getSavedTheme(): ThemePreference {
+  const value = window.localStorage.getItem(THEME_STORAGE_KEY);
+  return value === 'light' || value === 'dark' ? value : 'system';
+}
+
 function AppShellContent({ role, email, onSignOut }: { role: 'manager' | 'user'; email: string; onSignOut: () => void }) {
   const showManager = role === 'manager';
   const [activeTab, setActiveTab] = useState<AppTab>(() => showManager && window.location.pathname.includes('/manager') ? 'manager' : 'home');
@@ -21,6 +29,21 @@ function AppShellContent({ role, email, onSignOut }: { role: 'manager' | 'user';
   const [isOffline, setIsOffline] = useState(() =>
     typeof navigator !== 'undefined' ? !navigator.onLine : false,
   );
+  const [themePreference, setThemePreference] = useState<ThemePreference>(getSavedTheme);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const applyTheme = () => {
+      const dark = themePreference === 'dark' || (themePreference === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      root.dataset.theme = dark ? 'dark' : 'light';
+      root.style.colorScheme = dark ? 'dark' : 'light';
+    };
+    applyTheme();
+    window.localStorage.setItem(THEME_STORAGE_KEY, themePreference);
+    const media = window.matchMedia('(prefers-color-scheme: dark)');
+    media.addEventListener('change', applyTheme);
+    return () => media.removeEventListener('change', applyTheme);
+  }, [themePreference]);
 
   const data = useInventoryData();
   const { canInstall, triggerInstall } = usePwaInstall();
@@ -73,7 +96,7 @@ function AppShellContent({ role, email, onSignOut }: { role: 'manager' | 'user';
       )}
       {activeTab === 'shopping' && <ShoppingPage data={data} />}
       {activeTab === 'activity' && <ActivityPage />}
-      {activeTab === 'settings' && <SettingsPage data={data} />}
+      {activeTab === 'settings' && <SettingsPage data={data} role={role} themePreference={themePreference} onThemeChange={setThemePreference} />}
       {activeTab === 'manager' && showManager && <SupabaseManagerPage />}
       </Suspense>
     </LayoutShell>

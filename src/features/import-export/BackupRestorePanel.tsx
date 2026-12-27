@@ -23,7 +23,7 @@ function triggerDownload(blob: Blob, fileName: string) {
   URL.revokeObjectURL(url);
 }
 
-export function BackupRestorePanel({ settings }: { settings: AppSettings | null }) {
+export function BackupRestorePanel({ settings, canRestore }: { settings: AppSettings | null; canRestore: boolean }) {
   const { backup } = useServices();
   const [deviceLabel, setDeviceLabel] = useState(settings?.deviceLabel ?? 'Local Device');
 
@@ -61,6 +61,7 @@ export function BackupRestorePanel({ settings }: { settings: AppSettings | null 
   };
 
   const handleSelectBackupFile = async (e: ChangeEvent<HTMLInputElement>) => {
+    if (!canRestore) return;
     const file = e.target.files?.[0];
     if (!file) return;
     setError(null);
@@ -79,7 +80,7 @@ export function BackupRestorePanel({ settings }: { settings: AppSettings | null 
   };
 
   const handleConfirmRestore = async () => {
-    if (!pendingRestore || !confirmOverwrite) return;
+    if (!canRestore || !pendingRestore || !confirmOverwrite) return;
     setError(null);
     setBusy(true);
     try {
@@ -105,8 +106,7 @@ export function BackupRestorePanel({ settings }: { settings: AppSettings | null 
             Backup, Export & Restore
           </h3>
           <p className="mt-1 text-xs text-[#5C665F]">
-            All data lives locally in IndexedDB. Export backups regularly to keep a safe
-            copy outside this browser.
+            Download a portable JSON copy of your kitchen data.{canRestore ? ' Managers can also restore a previous backup.' : ''}
           </p>
         </div>
 
@@ -142,19 +142,21 @@ export function BackupRestorePanel({ settings }: { settings: AppSettings | null 
           Download Full JSON Backup
         </button>
 
-        <label className="inline-flex items-center gap-2 rounded-xl border border-[#3D6B52]/30 bg-[#E8F0EB] px-4 py-2.5 text-sm font-medium text-[#3D6B52] hover:bg-[#dce8e1] cursor-pointer">
-          <Upload className="h-4 w-4" />
-          Restore from JSON Backup
-          <input
-            type="file"
-            accept=".json,application/json"
-            onChange={handleSelectBackupFile}
-            className="sr-only"
-          />
-        </label>
+        {canRestore && (
+          <label className="inline-flex items-center gap-2 rounded-xl border border-[#3D6B52]/30 bg-[#E8F0EB] px-4 py-2.5 text-sm font-medium text-[#3D6B52] hover:bg-[#dce8e1] cursor-pointer">
+            <Upload className="h-4 w-4" />
+            Restore from JSON Backup
+            <input
+              type="file"
+              accept=".json,application/json"
+              onChange={handleSelectBackupFile}
+              className="sr-only"
+            />
+          </label>
+        )}
       </div>
 
-      {pendingRestore && (
+      {canRestore && pendingRestore && (
         <div className="rounded-xl border border-[#92400E]/30 bg-[#FEF3C7]/60 p-4 space-y-3">
           <div className="flex items-start gap-2.5">
             <AlertTriangle className="h-5 w-5 text-[#92400E] mt-0.5 shrink-0" />

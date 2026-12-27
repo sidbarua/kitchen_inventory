@@ -121,10 +121,10 @@ export function DashboardView({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div>
           <h2 className="text-xl font-semibold tracking-tight text-[#1F2923]">
-            Kitchen Overview
+            Pantry check!
           </h2>
           <p className="text-xs text-[#5C665F]">
-            Live statistics from your local IndexedDB pantry
+            Let’s see what’s stocked, running low, or ready to use.
           </p>
         </div>
         <button
