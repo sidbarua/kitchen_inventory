@@ -30,6 +30,7 @@
 :root[data-theme="dark"] [class~="bg-[#F7F5F0]/95"] { background-color: #171a20 !important; }
 :root[data-theme="dark"] [class~="bg-[#FFFFFF]"] { background-color: #222832 !important; }
 :root[data-theme="dark"] [class~="bg-[#FFFFFF]/95"] { background-color: #222832 !important; }
+:root[data-theme="dark"] [class~="md:bg-[#FFFFFF]"] { background-color: #222832 !important; }
 :root[data-theme="dark"] [class~="bg-[#EFECE4]"] { background-color: #303944 !important; }
 :root[data-theme="dark"] [class~="bg-[#E8F0EB]"] { background-color: #2b3641 !important; }
 :root[data-theme="dark"] [class~="bg-[#E8F0EB]/60"] { background-color: #2b3641 !important; }
